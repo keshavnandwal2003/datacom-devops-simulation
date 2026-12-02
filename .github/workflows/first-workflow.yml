@@ -1,0 +1,41 @@
+name: My First DevOps Workflow
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+env:
+  COMPANY_NAME: Datacom
+  PROJECT_NAME: WCD Bank Cloud Migration
+  ENVIRONMENT: development
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print welcome message
+        run: echo "Welcome to DevOps at Datacom!"
+
+      - name: Display project information
+        run: |
+          echo "Company: $COMPANY_NAME"
+          echo "Project: $PROJECT_NAME"
+          echo "Environment: $ENVIRONMENT"
+
+      - name: Display repository information
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Triggered by: $GITHUB_ACTOR"
+
+      - name: Verify repository files
+        run: ls -la
+
+      - name: Complete workflow
+        run: echo "Workflow completed successfully!"
